@@ -3,7 +3,7 @@ from pydantic import BaseModel
 from mcp.server.fastmcp import FastMCP, Context
 from mcp.server.transport_security import TransportSecuritySettings
 from starlette.responses import JSONResponse
-import store, genie
+import store, genie, api
 
 mcp = FastMCP("twiggy", stateless_http=True, json_response=True,
     transport_security=TransportSecuritySettings(enable_dns_rebinding_protection=False))
@@ -91,6 +91,7 @@ async def profile(request):
     return JSONResponse(user)
 
 genie.register(mcp)
+api.register(mcp)
 inner = mcp.streamable_http_app()
 
 async def app(scope, receive, send):
