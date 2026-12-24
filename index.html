@@ -56,7 +56,7 @@ async function send(){
       s.textContent = '🔧 ' + t.tool + ' ' + JSON.stringify(t.args);
       d.append(s, t.result); $('chat').append(d);
     }
-    add('msg', data.reply);
+    add('msg', data.reply.replaceAll('**', ''));
     const c = data.cart;
     $('cart').innerText = c.items.length ? c.items.map(i => i.qty + ' × ' + i.name + ' (₹' + i.price + ')').join('\n') + '\n\nTotal ₹' + c.total : 'Empty';
   } catch (e) { wait.textContent = e.message; }
