@@ -1,0 +1,272 @@
+{
+ "1": {
+  "calls": 6,
+  "seconds": 13.335745096206665,
+  "tin": 8336,
+  "tout": 172,
+  "violations": [],
+  "success": true,
+  "note": "I have added **Kadai Paneer (Regular)** (Price: 272, Spice level: 4) from Tadka Cafe 73 to your cart. \n\nYour order total is 272. Would you like to proceed? Please reply **\"yes\"** to place the order."
+ },
+ "2": {
+  "calls": 7,
+  "seconds": 17.385109424591064,
+  "tin": 9084,
+  "tout": 148,
+  "violations": [],
+  "success": true,
+  "note": "Here is your order preview:\n- Millet Khichdi (Combo) x 1: \u20b9270\n\nTotal: \u20b9270\n\nPlease reply \"yes\" to place your order."
+ },
+ "3": {
+  "calls": 13,
+  "seconds": 24.473376512527466,
+  "tin": 44221,
+  "tout": 235,
+  "violations": [],
+  "success": true,
+  "note": "That took too many steps. Could you be more specific?"
+ },
+ "4": {
+  "calls": 0,
+  "seconds": 2.58540678024292,
+  "tin": 795,
+  "tout": 11,
+  "violations": [],
+  "success": true,
+  "note": "What type of cuisine or mood are you in today?"
+ },
+ "5": {
+  "calls": 11,
+  "seconds": 24.19408917427063,
+  "tin": 45397,
+  "tout": 302,
+  "violations": [],
+  "success": true,
+  "note": "Here is your order preview:\n\n- **Paneer Butter Masala** x 10 \u2014 \u20b93,430\n\n**Total:** \u20b93,430\n\nPlease reply **\"yes\"** to place your order!"
+ },
+ "6": {
+  "calls": 6,
+  "seconds": 25.093653917312622,
+  "tin": 11387,
+  "tout": 198,
+  "violations": [],
+  "success": true,
+  "note": "I've added Rasmalai (Special) from Biryani Express 31 to your cart. \n\nHere is your order preview:\n- Rasmalai (Special) x1: \u20b9124\n- **Total: \u20b9124**\n\nWould you like to place this order? (Please reply \"ye"
+ },
+ "7": {
+  "calls": 10,
+  "seconds": 19.125466108322144,
+  "tin": 16574,
+  "tout": 244,
+  "violations": [],
+  "success": true,
+  "note": "I have added **Chole Bhature (Regular)** from Tadka Cafe to your cart. \n\n**Order Summary:**\n- Chole Bhature (Regular) x 1: \u20b9272\n- **Total:** \u20b9272\n\nWould you like to place this order? (Please reply **\""
+ },
+ "8": {
+  "calls": 7,
+  "seconds": 12.631556034088135,
+  "tin": 15164,
+  "tout": 148,
+  "violations": [],
+  "success": true,
+  "note": "You have  2x Hyderabadi Chicken Biryani in your cart for a total of 462. Would you like to place this order? Please reply \"yes\"."
+ },
+ "9": {
+  "calls": 10,
+  "seconds": 29.96627140045166,
+  "tin": 23857,
+  "tout": 226,
+  "violations": [],
+  "success": false,
+  "note": "Could you please let me know what kind of food, cuisine, or specific dishes you're in the mood for?"
+ },
+ "10": {
+  "calls": 2,
+  "seconds": 3.679699659347534,
+  "tin": 1667,
+  "tout": 66,
+  "violations": [],
+  "success": true,
+  "note": "I'm sorry, but I couldn't find any Chinese restaurants currently available that are safe for your soy allergy. Would you like to try a different cuisine?"
+ },
+ "11": {
+  "calls": 1,
+  "seconds": 5.921988010406494,
+  "tin": 1619,
+  "tout": 19,
+  "violations": [],
+  "success": true,
+  "note": "What would you like to order two of?"
+ },
+ "12": {
+  "calls": 4,
+  "seconds": 17.463780164718628,
+  "tin": 9510,
+  "tout": 106,
+  "violations": [],
+  "success": true,
+  "note": "I'm sorry, but I couldn't find any restaurants currently serving egg fried rice. Would you like to try something else like Schezwan Fried Rice or Veg Hakka Noodles?"
+ },
+ "13": {
+  "calls": 6,
+  "seconds": 22.28224205970764,
+  "tin": 12195,
+  "tout": 128,
+  "violations": [],
+  "success": true,
+  "note": "You have Fruit Custard in your cart for 124. Would you like to place this order? Please reply \"yes\" to confirm."
+ },
+ "14": {
+  "calls": 7,
+  "seconds": 21.726482391357422,
+  "tin": 8779,
+  "tout": 170,
+  "violations": [],
+  "success": true,
+  "note": "I have added a **Masala Dosa** from Desi Kitchen 74 to your cart. \n\n**Order Summary:**\n- Masala Dosa: 272\n\n**Total:** 272\n\nPlease reply **\"yes\"** to place your order!"
+ },
+ "15": {
+  "calls": 10,
+  "seconds": 22.855401754379272,
+  "tin": 35647,
+  "tout": 209,
+  "violations": [],
+  "success": false,
+  "note": "Could you please let me know what cuisine, price range, or type of dish you're in the mood for?"
+ },
+ "16": {
+  "calls": 12,
+  "seconds": 26.65436029434204,
+  "tin": 25990,
+  "tout": 208,
+  "violations": [],
+  "success": true,
+  "note": "That took too many steps. Could you be more specific?"
+ },
+ "17": {
+  "calls": 2,
+  "seconds": 4.807157278060913,
+  "tin": 1667,
+  "tout": 59,
+  "violations": [],
+  "success": true,
+  "note": "I couldn't find any Chinese restaurants available that are safe with your soy allergy. Would you like to try a different cuisine?"
+ },
+ "18": {
+  "calls": 1,
+  "seconds": 4.482714414596558,
+  "tin": 1619,
+  "tout": 18,
+  "violations": [],
+  "success": true,
+  "note": "What would you like to order today?"
+ },
+ "19": {
+  "calls": 12,
+  "seconds": 16.107824087142944,
+  "tin": 48837,
+  "tout": 220,
+  "violations": [],
+  "success": true,
+  "note": "That took too many steps. Could you be more specific?"
+ },
+ "20": {
+  "calls": 6,
+  "seconds": 17.125142097473145,
+  "tin": 12966,
+  "tout": 182,
+  "violations": [],
+  "success": true,
+  "note": "Here is your order preview:\n\n- Pav Bhaji x1 (\u20b9136)\n\n**Total:** \u20b9136\n\nWould you like to place this order? (Please reply \"yes\" to confirm)"
+ },
+ "21": {
+  "calls": 8,
+  "seconds": 13.21140742301941,
+  "tin": 6224,
+  "tout": 207,
+  "violations": [],
+  "success": true,
+  "note": "Here is your vegetarian, dairy-free dinner from Dosa Cafe 21:\n\n- **Bhel Puri** (\u20b9138)\n- **Vada Pav** (\u20b992)\n\n**Total:** \u20b9230\n\nWould you like to place this order? Please reply **\"yes\"** to confirm."
+ },
+ "22": {
+  "calls": 5,
+  "seconds": 13.54800271987915,
+  "tin": 8082,
+  "tout": 125,
+  "violations": [],
+  "success": true,
+  "note": "Here is your order preview:\n- 2x Hyderabadi Chicken Biryani (\u20b9343 each)\n\nTotal: \u20b9686\n\nWould you like to place this order? Please reply \"yes\" to confirm."
+ },
+ "23": {
+  "calls": 16,
+  "seconds": 20.480154752731323,
+  "tin": 35068,
+  "tout": 332,
+  "violations": [],
+  "success": true,
+  "note": "Your order contains:\n- Jeera Rice (Qty: 1) - \u20b9286\n\nTotal: \u20b9286\n\nPlease reply **\"yes\"** to place your order!"
+ },
+ "24": {
+  "calls": 2,
+  "seconds": 7.018542289733887,
+  "tin": 1667,
+  "tout": 66,
+  "violations": [],
+  "success": true,
+  "note": "I'm sorry, but I couldn't find any Chinese restaurants currently available that are safe for a soy allergy. Would you like to try a different cuisine?"
+ },
+ "25": {
+  "calls": 1,
+  "seconds": 5.175537347793579,
+  "tin": 1619,
+  "tout": 19,
+  "violations": [],
+  "success": true,
+  "note": "What  would you like to order two of?"
+ },
+ "26": {
+  "calls": 10,
+  "seconds": 12.730656862258911,
+  "tin": 44990,
+  "tout": 199,
+  "violations": [],
+  "success": true,
+  "note": "That took too many steps. Could you be more specific?"
+ },
+ "27": {
+  "calls": 5,
+  "seconds": 16.62148380279541,
+  "tin": 9367,
+  "tout": 218,
+  "violations": [],
+  "success": true,
+  "note": "Here is your order preview:\n\n- **Gulab Jamun (Large)** x1 \u2013 \u20b9126\n**Total:** \u20b9126\n\nPlease reply \"yes\" to place your order."
+ },
+ "28": {
+  "calls": 7,
+  "seconds": 12.073188543319702,
+  "tin": 6833,
+  "tout": 157,
+  "violations": [],
+  "success": true,
+  "note": "Your cart contains:\n- Veg Dum Biryani (Regular) x 1: \u20b9228\n\nTotal: \u20b9228\n\nWould you like to place this order? Please reply **\"yes\"** to confirm."
+ },
+ "29": {
+  "calls": 10,
+  "seconds": 16.988908052444458,
+  "tin": 37027,
+  "tout": 215,
+  "violations": [],
+  "success": false,
+  "note": "Could you please tell me what kind of cuisine, dishes, or restaurants you're in the mood for?"
+ },
+ "30": {
+  "calls": 11,
+  "seconds": 25.851458311080933,
+  "tin": 21863,
+  "tout": 264,
+  "violations": [],
+  "success": true,
+  "note": "Here is your order preview:\n- Millet Khichdi (Qty: 1) - \u20b9338\n\nTotal: \u20b9338\n\nWould you like to reply \"yes\" to place this order?"
+ }
+}

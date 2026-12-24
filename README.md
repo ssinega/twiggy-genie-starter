@@ -17,3 +17,16 @@ Pending: signup/login, database, REST commerce API, Genie web app, evals, deploy
 
 ## AI usage log
 - 23 Dec: Claude generated the first backend and MCP scaffold.
+
+## Eval results
+Run with `python eval.py` against https://twiggy-genie-starter.onrender.com, 30 of the sample intents.
+
+| Metric | Value |
+|---|---|
+| Task success | 27/30 (90%) |
+| Constraint violations | 0 |
+| Average tool calls | 6.9 |
+| Average latency per intent | 15.9 s |
+| Cost at paid list price | $0.1646 total, $0.00549 per intent |
+
+Failed intents: 9, 15, 29. Failed attempts from rate limits or server errors were retried and are not counted.
