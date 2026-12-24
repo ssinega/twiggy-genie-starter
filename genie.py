@@ -37,7 +37,7 @@ def restrict(token, args):
         store.update_profile(user, change)
     return {"saved": change}
 
-async def ask_model(http, history, declarations, usage):
+async def ask_model(http, history, declarations):
     r = await http.post(
         f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
         headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]},
@@ -45,13 +45,9 @@ async def ask_model(http, history, declarations, usage):
               "tools": [{"functionDeclarations": declarations}]})
     if r.status_code != 200:
         raise RuntimeError(f"Gemini {r.status_code}: {r.json().get('error', {}).get('message', '')[:200]}")
-    data = r.json()
-    m = data.get("usageMetadata", {})
-    usage["in"] += m.get("promptTokenCount", 0)
-    usage["out"] += m.get("candidatesTokenCount", 0) + m.get("thoughtsTokenCount", 0)
-    return data["candidates"][0]["content"]
+    return r.json()["candidates"][0]["content"]
 
-async def turn(token, message, usage):
+async def turn(token, message):
     user = store.user_for(token)
     st = SESSIONS.setdefault(user["id"], {"history": [], "pending": None})
     trace = []
@@ -83,7 +79,7 @@ async def turn(token, message, usage):
             history = st["history"] + [{"role": "user", "parts": [{"text": message}]}]
             async with httpx.AsyncClient(timeout=60) as http:
                 for _ in range(10):
-                    content = await ask_model(http, history, declarations, usage)
+                    content = await ask_model(http, history, declarations)
                     history.append(content)
                     calls = [p["functionCall"] for p in content.get("parts", []) if "functionCall" in p]
                     if not calls:
@@ -120,11 +116,10 @@ def register(mcp_server):
         user = store.user_for(token)
         if not user:
             return JSONResponse({"error": "please log in"}, status_code=401)
-        usage = {"in": 0, "out": 0}
         try:
             message = str((await request.json())["message"])[:500]
-            reply, trace = await turn(token, message, usage)
+            reply, trace = await turn(token, message)
         except Exception as e:
             print("chat error:", repr(e))
             reply, trace = f"Sorry, something went wrong: {e}", []
-        return JSONResponse({"reply": reply, "trace": trace, "cart": store.view(user), "usage": usage})
+        return JSONResponse({"reply": reply, "trace": trace, "cart": store.view(user)})
