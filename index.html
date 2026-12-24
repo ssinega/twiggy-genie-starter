@@ -1,0 +1,67 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twiggy Genie</title>
+<style>
+body{font:15px system-ui;margin:0 auto;max-width:900px;padding:16px;background:#fff7ef;color:#222}
+input,select,button{font:inherit;padding:8px;margin:4px 0;border:1px solid #ccc;border-radius:8px}
+button{background:#e8590c;color:#fff;border:0;cursor:pointer}
+#app{display:flex;gap:16px;flex-wrap:wrap}main{flex:2;min-width:280px}aside{flex:1;min-width:220px}
+.msg{padding:8px 12px;border-radius:10px;background:#fff;margin:6px 0;white-space:pre-wrap}.me{background:#ffe3cc}
+details{font:12px monospace;color:#666;word-break:break-all}#auth input,#auth select{display:block;width:280px}
+</style>
+<h2>Twiggy Genie</h2>
+<div id="auth">
+<input id="email" type="email" placeholder="Email"><input id="password" type="password" placeholder="Password (8+ characters)">
+<p>New user? Also fill these:</p>
+<input id="address" placeholder="Address">
+<select id="city"><option>Bengaluru<option>Mumbai<option>Delhi<option>Hyderabad<option>Chennai<option>Pune</select>
+<select id="diet"><option>veg<option>jain<option>eggetarian<option>nonveg</select>
+<input id="allergens" placeholder="Allergens, e.g. peanut, dairy"><input id="budget" type="number" value="500">
+<button onclick="auth('login')">Log in</button> <button onclick="auth('signup')">Sign up</button>
+</div>
+<div id="app" hidden>
+<main><div id="chat"></div><input id="text" placeholder="Something spicy under 300" style="width:70%">
+<button id="send" onclick="send()">Send</button> <button onclick="logout()">Log out</button></main>
+<aside><h3>Cart</h3><div id="cart">Empty</div></aside>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+let token = sessionStorage.getItem('token');
+function show(){ $('auth').hidden = !!token; $('app').hidden = !token; }
+function add(cls, text){ const d = document.createElement('div'); d.className = cls; d.textContent = text; $('chat').append(d); return d; }
+function logout(){ sessionStorage.clear(); location.reload(); }
+async function post(url, body){
+  const r = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json', Authorization:'Bearer ' + token}, body:JSON.stringify(body)});
+  const data = await r.json();
+  if (r.status === 401) logout();
+  if (!r.ok) throw new Error(data.error);
+  return data;
+}
+async function auth(kind){
+  const body = {};
+  for (const k of ['email','password','address','city','diet','allergens','budget']) body[k] = $(k).value;
+  try { token = (await post('/api/' + kind, body)).token; sessionStorage.setItem('token', token); show(); }
+  catch (e) { alert(e.message); }
+}
+async function send(){
+  const message = $('text').value.trim();
+  if (!message || $('send').disabled) return;
+  $('text').value = ''; $('send').disabled = true; add('msg me', message);
+  const wait = add('msg', 'Thinking…');
+  try {
+    const data = await post('/api/chat', {message});
+    wait.remove();
+    for (const t of data.trace) {
+      const d = document.createElement('details'), s = document.createElement('summary');
+      s.textContent = '🔧 ' + t.tool + ' ' + JSON.stringify(t.args);
+      d.append(s, t.result); $('chat').append(d);
+    }
+    add('msg', data.reply);
+    const c = data.cart;
+    $('cart').innerText = c.items.length ? c.items.map(i => i.qty + ' × ' + i.name + ' (₹' + i.price + ')').join('\n') + '\n\nTotal ₹' + c.total : 'Empty';
+  } catch (e) { wait.textContent = e.message; }
+  $('send').disabled = false;
+}
+$('text').addEventListener('keydown', e => { if (e.key === 'Enter') send(); });
+show();
+</script>
