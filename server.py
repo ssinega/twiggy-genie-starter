@@ -22,7 +22,7 @@ class Order(BaseModel):
     order_id: str; status: str; total: float
 
 def bearer(headers): return headers.get("authorization", "").removeprefix("Bearer ").strip()
-def me(ctx: Context): return store.USERS[store.h(bearer(ctx.request_context.request.headers))]
+def me(ctx: Context): return store.user_for(bearer(ctx.request_context.request.headers))
 
 @mcp.tool()
 def search_restaurants(ctx: Context, cuisine: str | None = None, max_price: float | None = None,
@@ -65,19 +65,37 @@ def cancel_order(ctx: Context, order_id: str) -> Order:
     """Cancel before preparation starts."""
     return store.cancel(me(ctx), order_id)
 
-@mcp.custom_route("/api/eval/token", methods=["POST"])
-async def eval_token(request):
-    try:
-        return JSONResponse({"token": store.create_user(await request.json())})
-    except (ValueError, KeyError, TypeError) as e:
-        return JSONResponse({"error": str(e)}, status_code=400)
+def post(path, make_token):
+    async def handler(request):
+        try:
+            return JSONResponse({"token": make_token(await request.json())})
+        except (ValueError, KeyError, TypeError, AttributeError) as e:
+            return JSONResponse({"error": str(e)}, status_code=400)
+    mcp.custom_route(path, methods=["POST"])(handler)
+
+post("/api/eval/token", store.create_user)
+post("/api/signup", store.signup)
+post("/api/login", store.login)
+
+@mcp.custom_route("/api/profile", methods=["GET", "PUT"])
+async def profile(request):
+    user = store.user_for(bearer(request.headers))
+    if not user:
+        return JSONResponse({"error": "unauthorized"}, status_code=401)
+    if request.method == "PUT":
+        try:
+            store.update_profile(user, await request.json())
+        except (ValueError, KeyError, TypeError) as e:
+            return JSONResponse({"error": str(e)}, status_code=400)
+        user = store.user_for(bearer(request.headers))
+    return JSONResponse(user)
 
 inner = mcp.streamable_http_app()
 
 async def app(scope, receive, send):
     if scope["type"] == "http" and scope["path"].startswith("/mcp"):
         headers = {k.decode(): v.decode() for k, v in scope["headers"]}
-        if store.h(bearer(headers)) not in store.USERS:
+        if not store.user_for(bearer(headers)):
             return await JSONResponse({"error": "unauthorized"}, 401)(scope, receive, send)
     await inner(scope, receive, send)
 
