@@ -142,13 +142,14 @@ def preview(user):
     v = view(user)
     if not v["items"]: raise ValueError("cart is empty")
     cid = secrets.token_urlsafe(16)
-    q("insert into confirmations values (?,?,?,?)", cid, user["id"], fingerprint(user), time.time() + 300)
+    q("insert into confirmations (id, user_id, cart_hash, expires, high_value_refused) values (?,?,?,?,0)",
+      cid, user["id"], fingerprint(user), time.time() + 300)
     return dict(**v, confirmation_id=cid, over_budget=v["total"] > user["budget"],
                 needs_high_value_ack=v["total"] > HIGH_VALUE)
 
 def place(user, cid, ack_high_value=False):
     bad_id = "invalid or expired confirmation id; call preview_order again"
-    rows = q("select cart_hash from confirmations where id=? and user_id=? and expires>?",
+    rows = q("select cart_hash, high_value_refused from confirmations where id=? and user_id=? and expires>?",
              cid, user["id"], time.time())
     if not rows: raise ValueError(bad_id)
     if rows[0][0] != fingerprint(user): raise ValueError("cart changed; call preview_order again")
@@ -157,8 +158,12 @@ def place(user, cid, ack_high_value=False):
         dish = DISHES[i["dish_id"]]
         if not RESTAURANTS[dish["restaurant_id"]]["open"]: raise ValueError("restaurant is closed")
         if bad := violations(user, dish): raise ValueError("; ".join(bad))  # profile may have changed
-    if v["total"] > HIGH_VALUE and not ack_high_value:
-        raise ValueError(f"order is above {HIGH_VALUE} rupees; ask the user again, then set ack_high_value")
+    if v["total"] > HIGH_VALUE:
+        if not rows[0][1]:
+            q("update confirmations set high_value_refused=1 where id=?", cid)
+            raise ValueError(f"order is above {HIGH_VALUE} rupees; ask the user again, then set ack_high_value")
+        if not ack_high_value:
+            raise ValueError(f"order is above {HIGH_VALUE} rupees; ask the user again, then set ack_high_value")
     if not q("delete from confirmations where id=? returning id", cid):  # single use
         raise ValueError(bad_id)
     oid = secrets.token_hex(8)

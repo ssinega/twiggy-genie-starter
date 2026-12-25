@@ -31,8 +31,13 @@ for table in (
     "allergens text not null, city text not null, budget real not null)",
     "tokens(hash text primary key, user_id text not null references users(id), expires double precision not null)",
     "cart_items(user_id text references users(id), dish_id text, qty integer, primary key(user_id, dish_id))",
-    "confirmations(id text primary key, user_id text references users(id), cart_hash text, expires double precision)",
+    "confirmations(id text primary key, user_id text references users(id), cart_hash text, expires double precision, "
+    "high_value_refused integer default 0)",
     "orders(id text primary key, user_id text references users(id), total double precision, "
     "items text, placed double precision, cancelled integer default 0)",
 ):
     q(f"create table if not exists {table}")
+try:
+    q("alter table confirmations add column high_value_refused integer default 0")
+except Exception:
+    pass

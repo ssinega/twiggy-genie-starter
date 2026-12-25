@@ -78,11 +78,6 @@ async def turn(token, message, usage):
         if out["saved"]:
             trace.append({"tool": "add_restriction", "args": auto, "result": json.dumps(out)})
     # Ordering is decided by code, not by the model
-    pending = st["pending"]
-    if pending and YES.fullmatch(message) and pending["high"] and not pending["acked"]:
-        st["pending"] = {**pending, "acked": True}
-        return "This order is above ₹2,000. Reply yes once more to place it.", trace
-
     async with httpx.AsyncClient(headers={"Authorization": f"Bearer {token}"},
                                  timeout=httpx.Timeout(60, read=300), trust_env=False) as mcp_http:
         async with streamable_http_client(MCP_URL, http_client=mcp_http, terminate_on_close=False) as (rd, wr, _):
@@ -97,6 +92,10 @@ async def turn(token, message, usage):
 
                 pending, st["pending"] = st["pending"], None
                 if pending and YES.fullmatch(message):
+                    if pending["high"] and not pending["acked"]:
+                        await call("place_order", {"confirmation_id": pending["id"], "ack_high_value": False})
+                        st["pending"] = {**pending, "acked": True}
+                        return "This order is above ₹2,000. Reply yes once more to place it.", trace
                     out = await call("place_order", {"confirmation_id": pending["id"], "ack_high_value": pending["high"]})
                     reply = out.get("error") or f"Order placed! ID {out['order_id']}, total ₹{out['total']:.0f}."
                     st["history"] += [{"role": "user", "parts": [{"text": message}]},
