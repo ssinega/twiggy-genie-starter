@@ -51,3 +51,5 @@ Run with `python eval.py` against https://twiggy-genie-starter.onrender.com, 30 
 Failed intents: none. Failed attempts from rate limits or server errors were retried and are not counted.
 
 First run on an earlier version: 27/30. Three intents hit the 10-step limit and lost the chat history. We raised the limit, kept the history and limited menu checks. The run above is on the final code.
+
+Note: allergen detection in chat was tightened after this eval run; unit tests pass, evals were not rerun.
