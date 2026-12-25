@@ -17,6 +17,9 @@ def test_extract_restrictions():
         "diet": "jain", "allergens": ["dairy", "peanut"]
     }
     assert extract_restrictions("non-veg biryani, no gluten") == {"allergens": ["gluten"]}
+    assert extract_restrictions("no peanuts or dairy") == {"allergens": ["dairy", "peanut"]}
+    assert extract_restrictions("no onions, egg fried rice") == {}
+    assert extract_restrictions("no problem, get me a milk shake") == {}
 
 def test_restrict_only_tightens():
     tok = store.create_user({"diet": "veg", "allergens": ["peanut"], "city": "Bengaluru", "budget": 500})

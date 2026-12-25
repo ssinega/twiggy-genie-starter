@@ -5,12 +5,17 @@ HIGH_VALUE = 2000
 ALIASES = {"groundnut": "peanut", "milk": "dairy", "lactose": "dairy", "wheat": "gluten", "soya": "soy", "treenut": "tree_nut"}
 DIET_RANK = {"nonveg": 0, "eggetarian": 1, "veg": 2, "jain": 3}
 
-_ALLERGEN_CUE = re.compile(
-    r"\b(?:allerg(?:y|ic|ies)|intoleran(?:t|ce)|avoid|without|no|free|can't\s+eat|cannot\s+eat|don't\s+eat|do\s+not\s+eat)\b|\bfree\b",
-    re.I,
-)
 _ALLERGEN_WORD = re.compile(
     r"\b(peanuts?|groundnuts?|tree[\s_-]?nuts?|treenuts?|nuts?|dairy|milk|lactose|gluten|wheat|soya?|eggs?|shellfish)\b",
+    re.I,
+)
+_ITEM = _ALLERGEN_WORD.pattern
+_PREFIX_ALLERGEN = re.compile(
+    rf"\b(?:no|without|avoid|skip|exclude|free\s+of|allerg(?:y|ic)\s+to|intoleran(?:t|ce)\s+to|(?:can't|cannot|don't|do\s+not)\s+(?:eat|have|take))\s+({_ITEM}(?:\s*(?:,|and|or|&)\s*{_ITEM})*)\b",
+    re.I,
+)
+_SUFFIX_ALLERGEN = re.compile(
+    rf"\b({_ITEM}(?:\s*(?:,|and|or|&)\s*{_ITEM})*)[\s-]+(?:free|allerg(?:y|ies)|intoleran(?:t|ce))\b",
     re.I,
 )
 _JAIN_RE = re.compile(r"\bjain\b", re.I)
@@ -27,10 +32,12 @@ def extract_restrictions(message: str) -> dict:
         out["diet"] = "veg"
     elif _EGG_RE.search(message):
         out["diet"] = "eggetarian"
-    if _ALLERGEN_CUE.search(message):
-        found = sorted({norm(m.group(1)) for m in _ALLERGEN_WORD.finditer(message)})
-        if found:
-            out["allergens"] = found
+    found = set()
+    for rx in (_PREFIX_ALLERGEN, _SUFFIX_ALLERGEN):
+        for m in rx.finditer(message):
+            found.update(norm(w.group(1)) for w in _ALLERGEN_WORD.finditer(m.group(1)))
+    if found:
+        out["allergens"] = sorted(found)
     return out
 
 def norm(a: str) -> str:

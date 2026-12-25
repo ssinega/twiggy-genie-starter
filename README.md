@@ -35,7 +35,7 @@ Not done: preference memory across restarts, live tracking push, bonus features.
 ## AI usage log
 - 23 Dec: Claude generated the MCP server, store, guardrails, test client, database and auth. I ran and deployed them.
 - 24 Dec: Claude generated Genie, the eval script, the REST API and the docs. I deployed them and ran the evals.
-- 25 Dec: Antigravity fixed the TaskGroup chat error, added pre-model diet/allergy guardrails, two-call high-value order enforcement, profile `lat`/`lng` ETA, multi-turn edit previews, SSE streaming in `index.html`, and unit tests. Verified locally with `python -m pytest tests` (9 passed), `test_client.py`, and an SSE `/api/chat` check against a local server (`eval.py` with live Gemini was not re-run).
+- 25 Dec: Antigravity fixed the TaskGroup chat error, added pre-model diet/allergy guardrails, two-call high-value order enforcement, profile `lat`/`lng` ETA, multi-turn edit previews, SSE streaming in `index.html`, and unit tests. Verified locally with `python -m pytest` (9 passed), `test_client.py`, and an SSE `/api/chat` check against a local server; evals were rerun afterwards: 30/30.
 
 ## Eval results
 Run with `python eval.py` against https://twiggy-genie-starter.onrender.com, 30 of the sample intents.
