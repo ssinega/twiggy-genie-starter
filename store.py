@@ -38,6 +38,9 @@ for d in load(f"{DATA}/dishes.json"):
 
 def h(t): return hashlib.sha256(t.encode()).hexdigest()
 
+def opt_float(v):
+    return None if v is None or v == "" else float(v)
+
 def profile_values(p):
     if p.get("diet") not in ("veg", "jain", "eggetarian", "nonveg"):
         raise ValueError("diet must be veg, jain, eggetarian or nonveg")
@@ -50,7 +53,10 @@ def issue_token(uid):
 
 def create_user(p, email=None, password=None):
     uid = secrets.token_hex(8)
-    q("insert into users values (?,?,?,?,?,?,?,?)", uid, email, password, p.get("address", ""), *profile_values(p))
+    q("insert into users (id, email, password, address, diet, allergens, city, budget, lat, lng) "
+      "values (?,?,?,?,?,?,?,?,?,?)",
+      uid, email, password, p.get("address", ""), *profile_values(p),
+      opt_float(p.get("lat")), opt_float(p.get("lng")))
     return issue_token(uid)
 
 def hash_password(pw, salt=None):
@@ -73,26 +79,29 @@ def login(p):
     return issue_token(rows[0][0])
 
 def user_for(token):
-    rows = q("select u.id, u.diet, u.allergens, u.city, u.budget, u.address from users u "
+    rows = q("select u.id, u.diet, u.allergens, u.city, u.budget, u.address, u.lat, u.lng from users u "
              "join tokens t on t.user_id = u.id where t.hash=? and t.expires>?", h(token), time.time())
     if not rows:
         return None
-    u = dict(zip(("id", "diet", "allergens", "city", "budget", "address"), rows[0]))
+    u = dict(zip(("id", "diet", "allergens", "city", "budget", "address", "lat", "lng"), rows[0]))
     u["allergens"] = json.loads(u["allergens"])
     return u
 
 def update_profile(user, p):
     new = {**user, **p}
-    q("update users set diet=?, allergens=?, city=?, budget=?, address=? where id=?",
-      *profile_values(new), new["address"], user["id"])
+    q("update users set diet=?, allergens=?, city=?, budget=?, address=?, lat=?, lng=? where id=?",
+      *profile_values(new), new["address"], opt_float(new.get("lat")), opt_float(new.get("lng")), user["id"])
 
 def cart_of(user):
     return dict(q("select dish_id, qty from cart_items where user_id=?", user["id"]))
 
-def eta(r, prep):
-    peers = [x for x in RESTAURANTS.values() if x["city"] == r["city"]]
-    lat = sum(x["lat"] for x in peers) / len(peers)  # user assumed at city centre
-    lng = sum(x["lng"] for x in peers) / len(peers)
+def eta(r, prep, user=None):
+    if user and user.get("lat") is not None and user.get("lng") is not None:
+        lat, lng = float(user["lat"]), float(user["lng"])
+    else:
+        peers = [x for x in RESTAURANTS.values() if x["city"] == r["city"]]
+        lat = sum(x["lat"] for x in peers) / len(peers)  # user assumed at city centre
+        lng = sum(x["lng"] for x in peers) / len(peers)
     km = math.hypot(r["lat"] - lat, (r["lng"] - lng) * math.cos(math.radians(lat))) * 111
     return round(prep + km * 3)  # 20 km/h
 
@@ -108,10 +117,10 @@ def search(user, cuisine=None, max_price=None, min_rating=0, max_eta=None):
             continue
         fits = [d for d in safe_dishes(user, r["id"])
                 if (max_price is None or d["price"] <= max_price)
-                and (max_eta is None or eta(r, d["prep"]) <= max_eta)]
+                and (max_eta is None or eta(r, d["prep"], user) <= max_eta)]
         if fits:
             out.append(dict(id=r["id"], name=r["name"], rating=r["rating"],
-                            eta_min=min(eta(r, d["prep"]) for d in fits)))
+                            eta_min=min(eta(r, d["prep"], user) for d in fits)))
     return sorted(out, key=lambda x: (-x["rating"], x["eta_min"]))[:10]
 
 def view(user):

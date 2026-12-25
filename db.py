@@ -28,7 +28,7 @@ def q(sql, *args):
 
 for table in (
     "users(id text primary key, email text unique, password text, address text, diet text not null, "
-    "allergens text not null, city text not null, budget real not null)",
+    "allergens text not null, city text not null, budget real not null, lat double precision, lng double precision)",
     "tokens(hash text primary key, user_id text not null references users(id), expires double precision not null)",
     "cart_items(user_id text references users(id), dish_id text, qty integer, primary key(user_id, dish_id))",
     "confirmations(id text primary key, user_id text references users(id), cart_hash text, expires double precision, "
@@ -37,7 +37,12 @@ for table in (
     "items text, placed double precision, cancelled integer default 0)",
 ):
     q(f"create table if not exists {table}")
-try:
-    q("alter table confirmations add column high_value_refused integer default 0")
-except Exception:
-    pass
+for stmt in (
+    "alter table confirmations add column high_value_refused integer default 0",
+    "alter table users add column lat double precision",
+    "alter table users add column lng double precision",
+):
+    try:
+        q(stmt)
+    except Exception:
+        pass
