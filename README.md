@@ -29,15 +29,16 @@ Connect an MCP client to `/mcp` (Streamable HTTP) with header `Authorization: Be
 - `POST /api/signup`, `POST /api/login`, `GET|PUT /api/profile`
 
 ## Feature status
-Done: auth and profile, commerce API, 8 MCP tools, Genie with visible tool calls and cart panel, guardrails, evals.
-Not done: streaming replies, preference memory, live tracking push, bonus features.
+Done: auth and profile (with optional `lat`/`lng` for ETA), commerce API, 8 MCP tools (with two-call high-value confirmation > ₹2,000), Genie with SSE-streamed tool calls and replies, pre-model diet/allergy guardrails, multi-turn cart edits with fresh previews, unit tests, evals.
+Not done: preference memory across restarts, live tracking push, bonus features.
 
 ## AI usage log
 - 23 Dec: Claude generated the MCP server, store, guardrails, test client, database and auth. I ran and deployed them.
 - 24 Dec: Claude generated Genie, the eval script, the REST API and the docs. I deployed them and ran the evals.
+- 25 Dec: Antigravity fixed the TaskGroup chat error, added pre-model diet/allergy guardrails, two-call high-value order enforcement, profile `lat`/`lng` ETA, multi-turn edit previews, SSE streaming in `index.html`, and unit tests. Verified locally with `python -m pytest tests` (9 passed), `test_client.py`, and an SSE `/api/chat` check against a local server (`eval.py` with live Gemini was not re-run).
 
-## Eval results
-Run with `python eval.py` against https://twiggy-genie-starter.onrender.com, 30 of the sample intents.
+## Eval results (from before the 25 Dec changes)
+Run with `python eval.py` against https://twiggy-genie-starter.onrender.com on 24 Dec, 30 of the sample intents.
 
 | Metric | Value |
 |---|---|
