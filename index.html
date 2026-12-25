@@ -49,16 +49,38 @@ async function send(){
   $('text').value = ''; $('send').disabled = true; add('msg me', message);
   const wait = add('msg', 'Thinking…');
   try {
-    const data = await post('/api/chat', {message});
-    wait.remove();
-    for (const t of data.trace) {
-      const d = document.createElement('details'), s = document.createElement('summary');
-      s.textContent = '🔧 ' + t.tool + ' ' + JSON.stringify(t.args);
-      d.append(s, t.result); $('chat').append(d);
+    const r = await fetch('/api/chat', {
+      method:'POST',
+      headers:{'Content-Type':'application/json', 'Accept':'text/event-stream', Authorization:'Bearer ' + token},
+      body:JSON.stringify({message})
+    });
+    if (r.status === 401) logout();
+    if (!r.ok) throw new Error((await r.json()).error || 'Chat failed');
+    const reader = r.body.getReader(), dec = new TextDecoder();
+    let buf = '';
+    while (true) {
+      const {value, done} = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, {stream:true});
+      const frames = buf.split('\n\n'); buf = frames.pop();
+      for (const frame of frames) {
+        const dataLine = frame.split('\n').find(l => l.startsWith('data: '));
+        if (!dataLine) continue;
+        const ev = JSON.parse(dataLine.slice(6));
+        if (ev.type === 'tool') {
+          const d = document.createElement('details'), s = document.createElement('summary');
+          s.textContent = '🔧 ' + ev.tool + ' ' + JSON.stringify(ev.args);
+          d.append(s, ev.result); $('chat').insertBefore(d, wait);
+        } else if (ev.type === 'reply') {
+          wait.textContent = ev.text.replaceAll('**', '');
+        } else if (ev.type === 'error') {
+          wait.textContent = ev.error;
+        } else if (ev.type === 'done') {
+          const c = ev.cart;
+          $('cart').innerText = c.items.length ? c.items.map(i => i.qty + ' × ' + i.name + ' (₹' + i.price + ')').join('\n') + '\n\nTotal ₹' + c.total : 'Empty';
+        }
+      }
     }
-    add('msg', data.reply.replaceAll('**', ''));
-    const c = data.cart;
-    $('cart').innerText = c.items.length ? c.items.map(i => i.qty + ' × ' + i.name + ' (₹' + i.price + ')').join('\n') + '\n\nTotal ₹' + c.total : 'Empty';
   } catch (e) { wait.textContent = e.message; }
   $('send').disabled = false;
 }

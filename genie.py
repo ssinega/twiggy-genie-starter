@@ -1,9 +1,9 @@
 """Genie: Gemini agent that orders through the same MCP tools as any assistant."""
-import json, os, re, pathlib, traceback
+import asyncio, json, os, re, pathlib, traceback
 import httpx
 from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
-from starlette.responses import JSONResponse, HTMLResponse
+from starlette.responses import JSONResponse, HTMLResponse, StreamingResponse
 import store
 from guardrails import norm, extract_restrictions, DIET_RANK as RANK
 
@@ -69,14 +69,20 @@ def _leaf_exceptions(exc):
         return out
     return [exc]
 
-async def turn(token, message, usage):
+async def turn(token, message, usage, emit=None):
     user = store.user_for(token)
     st = SESSIONS.setdefault(user["id"], {"history": [], "pending": None})
     trace = []
+
+    async def emit_tool(entry):
+        trace.append(entry)
+        if emit:
+            await emit({"type": "tool", **entry})
+
     if auto := extract_restrictions(message):
         out = restrict(token, auto)
         if out["saved"]:
-            trace.append({"tool": "add_restriction", "args": auto, "result": json.dumps(out)})
+            await emit_tool({"tool": "add_restriction", "args": auto, "result": json.dumps(out)})
     # Ordering is decided by code, not by the model
     async with httpx.AsyncClient(headers={"Authorization": f"Bearer {token}"},
                                  timeout=httpx.Timeout(60, read=300), trust_env=False) as mcp_http:
@@ -87,7 +93,7 @@ async def turn(token, message, usage):
                 async def call(name, args):
                     res = await mcp.call_tool(name, args)
                     out = {"error": res.content[0].text} if res.isError else res.structuredContent
-                    trace.append({"tool": name, "args": args, "result": json.dumps(out)[:300]})
+                    await emit_tool({"tool": name, "args": args, "result": json.dumps(out)[:300]})
                     return out
 
                 pending, st["pending"] = st["pending"], None
@@ -95,11 +101,14 @@ async def turn(token, message, usage):
                     if pending["high"] and not pending["acked"]:
                         await call("place_order", {"confirmation_id": pending["id"], "ack_high_value": False})
                         st["pending"] = {**pending, "acked": True}
-                        return "This order is above ₹2,000. Reply yes once more to place it.", trace
+                        reply = "This order is above ₹2,000. Reply yes once more to place it."
+                        if emit: await emit({"type": "reply", "text": reply})
+                        return reply, trace
                     out = await call("place_order", {"confirmation_id": pending["id"], "ack_high_value": pending["high"]})
                     reply = out.get("error") or f"Order placed! ID {out['order_id']}, total ₹{out['total']:.0f}."
                     st["history"] += [{"role": "user", "parts": [{"text": message}]},
                                       {"role": "model", "parts": [{"text": reply}]}]
+                    if emit: await emit({"type": "reply", "text": reply})
                     return reply, trace
 
                 tools = [t for t in (await mcp.list_tools()).tools if t.name != "place_order"]
@@ -122,13 +131,14 @@ async def turn(token, message, usage):
                                     summary = ", ".join(f"{i['qty']}x {i['name']}" for i in out["items"])
                                     reply = f"{reply}\n\nUpdated cart: {summary} — Total ₹{out['total']:.0f}. Reply \"yes\" to place the order.".strip()
                             st["history"] = history
+                            if emit: await emit({"type": "reply", "text": reply})
                             return reply, trace
                         results = []
                         for c in calls:
                             args = c.get("args", {})
                             if c["name"] == "add_restriction":
                                 out = restrict(token, args)
-                                trace.append({"tool": c["name"], "args": args, "result": json.dumps(out)})
+                                await emit_tool({"tool": c["name"], "args": args, "result": json.dumps(out)})
                             elif c["name"] == "place_order":
                                 out = {"error": "ask the user to reply yes"}
                             else:
@@ -147,6 +157,7 @@ async def turn(token, message, usage):
     # Keep the context, so a follow-up does not start from nothing
     reply = "That took too many steps. Could you be more specific?"
     st["history"] = history + [{"role": "model", "parts": [{"text": reply}]}]
+    if emit: await emit({"type": "reply", "text": reply})
     return reply, trace
 
 def register(mcp_server):
@@ -161,8 +172,38 @@ def register(mcp_server):
         if not user:
             return JSONResponse({"error": "please log in"}, status_code=401)
         usage = {"in": 0, "out": 0}
+        body = await request.json()
+        message = str(body["message"])[:500]
+        if "text/event-stream" in request.headers.get("accept", ""):
+            q = asyncio.Queue()
+
+            async def emit(ev):
+                await q.put(ev)
+
+            async def run():
+                try:
+                    await turn(token, message, usage, emit=emit)
+                    await q.put({"type": "done", "cart": store.view(user), "usage": usage})
+                except Exception as e:
+                    leaves = _leaf_exceptions(e)
+                    traceback.print_exception(e)
+                    print("chat error sub-exceptions:", [repr(x) for x in leaves])
+                    detail = "; ".join(f"{type(x).__name__}: {x}" for x in leaves)
+                    await q.put({"type": "error", "error": f"Sorry, something went wrong: {detail}"})
+                finally:
+                    await q.put(None)
+
+            async def events():
+                task = asyncio.create_task(run())
+                try:
+                    while (ev := await q.get()) is not None:
+                        yield f"event: {ev['type']}\ndata: {json.dumps(ev)}\n\n"
+                finally:
+                    task.cancel()
+
+            return StreamingResponse(events(), media_type="text/event-stream",
+                                     headers={"Cache-Control": "no-cache"})
         try:
-            message = str((await request.json())["message"])[:500]
             reply, trace = await turn(token, message, usage)
         except Exception as e:
             leaves = _leaf_exceptions(e)
