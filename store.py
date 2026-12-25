@@ -48,7 +48,7 @@ def profile_values(p):
 
 def issue_token(uid):
     token = secrets.token_urlsafe(32)
-    q("insert into tokens values (?,?,?)", h(token), uid, time.time() + 7 * 86400)
+    q("insert into tokens (hash, user_id, expires) values (?,?,?)", h(token), uid, time.time() + 7 * 86400)
     return token
 
 def create_user(p, email=None, password=None):
@@ -141,7 +141,7 @@ def add(user, dish_id, qty):
     if any(DISHES[i]["restaurant_id"] != r["id"] for i in cart_of(user)):
         raise ValueError("cart has another restaurant; remove those items first (qty=0)")
     if qty > 50: raise ValueError("quantity too large")
-    q("insert into cart_items values (?,?,?) on conflict (user_id, dish_id) do update set qty=excluded.qty",
+    q("insert into cart_items (user_id, dish_id, qty) values (?,?,?) on conflict (user_id, dish_id) do update set qty=excluded.qty",
       user["id"], dish_id, qty)
     return view(user)
 
