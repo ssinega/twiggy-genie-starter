@@ -1,272 +1,272 @@
 {
  "1": {
   "calls": 8,
-  "seconds": 13.92575740814209,
-  "tin": 12044,
-  "tout": 211,
-  "violations": [],
-  "success": true,
-  "note": "I have added Masala Dosa (Price: \u20b9272, ETA: 18 mins, Vegetarian, Peanut-Free) from Sweet Corner 85 to your cart. \n\nYour order total is \u20b9272. Would you like to place this order? Please reply \"yes\"."
- },
- "2": {
-  "calls": 8,
-  "seconds": 19.940733194351196,
-  "tin": 11974,
-  "tout": 169,
-  "violations": [],
-  "success": true,
-  "note": "Here is your order preview:\n- Millet Khichdi (Regular) x 1: \u20b9338\n\nTotal: \u20b9338\n\nPlease reply \"yes\" to place your order."
- },
- "3": {
-  "calls": 8,
-  "seconds": 10.206461429595947,
-  "tin": 16673,
-  "tout": 187,
-  "violations": [],
-  "success": true,
-  "note": "I'm sorry, but none of the restaurants currently available have prawn curry on their menus. Would you like to try something else like fish fry or chicken biryani?"
- },
- "4": {
-  "calls": 0,
-  "seconds": 3.0116076469421387,
-  "tin": 827,
-  "tout": 12,
-  "violations": [],
-  "success": true,
-  "note": "What type of food are you in the mood for today?"
- },
- "5": {
-  "calls": 11,
-  "seconds": 24.369791746139526,
-  "tin": 40164,
-  "tout": 293,
-  "violations": [],
-  "success": true,
-  "note": "Here is your order preview:\n\n- 10x Paneer Butter Masala @ 343 each\n**Total:** 3430\n\nPlease reply \"yes\" to place the order."
- },
- "6": {
-  "calls": 8,
-  "seconds": 26.169150829315186,
-  "tin": 19748,
-  "tout": 290,
-  "violations": [],
-  "success": true,
-  "note": "Here is your order preview from Chaat Hub 1:\n\n- **Mysore Masala Dosa** (x1) - \u20b9343\n\n**Total:** \u20b9343\n\nWould you like to place this order? (Please reply \"yes\" to confirm)"
- },
- "7": {
-  "calls": 9,
-  "seconds": 17.40384554862976,
-  "tin": 10513,
+  "seconds": 12.286197662353516,
+  "tin": 12194,
   "tout": 198,
   "violations": [],
   "success": true,
-  "note": "Your cart contains:\n- Idli Sambar (Qty: 1) - \u20b9286\n\nTotal: \u20b9286\n\nWould you like to place this order? (Please reply \"yes\" to confirm)"
+  "note": "I have added Pav Bhaji (Special) to your cart from Urban Junction 109 (Total: \u20b9138, arrives in ~24 minutes). \n\nWould you like to place this order? Please reply **yes**."
+ },
+ "2": {
+  "calls": 8,
+  "seconds": 11.689465761184692,
+  "tin": 12178,
+  "tout": 200,
+  "violations": [],
+  "success": true,
+  "note": "I have added **Millet Khichdi (Regular)** from Dosa Point 38 to your cart. \n\n**Order Summary:**\n- Millet Khichdi (Regular) x1: \u20b9338\n- **Total:** \u20b9338\n\nWould you like to place this order? (Please reply"
+ },
+ "3": {
+  "calls": 8,
+  "seconds": 7.192689657211304,
+  "tin": 17364,
+  "tout": 187,
+  "violations": [],
+  "success": true,
+  "note": "I'm sorry, but I couldn't find any prawn curry available at the restaurants nearby. Would you like to try something else like fish fry or chicken curry?"
+ },
+ "4": {
+  "calls": 0,
+  "seconds": 2.2496461868286133,
+  "tin": 861,
+  "tout": 13,
+  "violations": [],
+  "success": true,
+  "note": "What kind of cuisine or dish are you in the mood for?"
+ },
+ "5": {
+  "calls": 12,
+  "seconds": 21.281883478164673,
+  "tin": 40385,
+  "tout": 299,
+  "violations": [],
+  "success": true,
+  "note": "Here is your order preview:\n\n- 10x Paneer Butter Masala (from Masala Kitchen 17)\n- Total: \u20b93430\n\nWould you like to place this order? Please reply \"yes\" to confirm."
+ },
+ "6": {
+  "calls": 7,
+  "seconds": 22.93580412864685,
+  "tin": 13516,
+  "tout": 283,
+  "violations": [],
+  "success": true,
+  "note": "I' ve added **Gulab Jamun** from Biryani Express 31 to your cart. \n\n**Order Preview:**\n- Gulab Jamun x1 - \u20b9187\n- **Total:** \u20b9187\n\nWould you like to place this order? (Please reply \"yes\" to confirm)"
+ },
+ "7": {
+  "calls": 9,
+  "seconds": 16.382591247558594,
+  "tin": 12366,
+  "tout": 212,
+  "violations": [],
+  "success": true,
+  "note": "I have added **Idli Sambar** (Vegetarian, Dairy-Free, Price: \u20b9286, under your \u20b9350 limit) to your cart. \n\nYour current total is \u20b9286. Would you like to say **yes** to place this order?"
  },
  "8": {
   "calls": 7,
-  "seconds": 11.585782527923584,
-  "tin": 15422,
-  "tout": 149,
+  "seconds": 14.300744533538818,
+  "tin": 15531,
+  "tout": 157,
   "violations": [],
   "success": true,
-  "note": "You have 2 portions of Hyderabadi Chicken Biryani in your cart for a total of 462. Would you like to place this order? Please reply \"yes\"."
+  "note": "Here is your order preview:\n- 2x Hyderabadi Chicken Biryani (\u20b9231 each)\nTotal: \u20b9462\n\nWould you like to place this order? Please reply \"yes\"."
  },
  "9": {
-  "calls": 9,
-  "seconds": 24.89569640159607,
-  "tin": 10295,
-  "tout": 207,
+  "calls": 8,
+  "seconds": 16.316234588623047,
+  "tin": 13267,
+  "tout": 197,
   "violations": [],
   "success": true,
-  "note": "I have added Jeera Rice (which is Jain and gluten-free) to your cart. \n\n**Order Summary:**\n- Jeera Rice x1: \u20b9231\n\n**Total:** \u20b9231\n\nWould you like to place this order? Please reply \"yes\" to confirm."
+  "note": "I have added Jeera Rice (Jain friendly and gluten-free) to your cart. \n\n**Cart Summary:**\n- Jeera Rice x 1: \u20b9341\n\n**Total:** \u20b9341\n\nWould you like to place this order? (Please reply \"yes\")"
  },
  "10": {
-  "calls": 6,
-  "seconds": 18.737367868423462,
-  "tin": 9785,
-  "tout": 140,
+  "calls": 3,
+  "seconds": 6.753228664398193,
+  "tin": 3925,
+  "tout": 75,
   "violations": [],
   "success": true,
-  "note": "I'm sorry, but we don't currently have any Chinese restaurants available in your area that match your soy allergy. Would you like to try a different cuisine?"
+  "note": "We don't currently have any Chinese restaurants open that can accommodate a soy allergy. Would you like to explore another cuisine, such as Indian or South Indian?"
  },
  "11": {
   "calls": 1,
-  "seconds": 5.119581937789917,
-  "tin": 1683,
-  "tout": 24,
+  "seconds": 3.482302188873291,
+  "tin": 1727,
+  "tout": 19,
   "violations": [],
   "success": true,
-  "note": "Your cart is currently empty. What would you like to order today?"
+  "note": "What would you like to make two of?"
  },
  "12": {
-  "calls": 10,
-  "seconds": 11.67379879951477,
-  "tin": 37610,
-  "tout": 218,
+  "calls": 7,
+  "seconds": 12.298079013824463,
+  "tin": 16865,
+  "tout": 163,
   "violations": [],
   "success": true,
-  "note": "I couldn't find egg fried rice at any of our restaurants. We do have options like Schezwan Fried Rice, Veg Hakka Noodles, and Lemon Rice. Would you like to try one of those instead?"
+  "note": "I'm sorry, but none of the available restaurants currently serve egg fried rice. Would you like to try something else like Hakka noodles, fried rice varieties, or another dish?"
  },
  "13": {
   "calls": 7,
-  "seconds": 18.02320098876953,
-  "tin": 12441,
-  "tout": 174,
-  "violations": [],
-  "success": true,
-  "note": "I have added **Fruit Custard** (\u20b9124) from Biryani Express 31 to your cart. \n\nYour order total is **\u20b9124**. Would you like to place this order? Please reply **\"yes\"** to confirm."
- },
- "14": {
-  "calls": 9,
-  "seconds": 19.35586714744568,
-  "tin": 11318,
-  "tout": 207,
-  "violations": [],
-  "success": true,
-  "note": "I have added **Veg Hakka Noodles** (Dairy-free, Vegetarian) to your cart for 228. \n\nYour order total is 228 (under your 350 limit). Please reply \"yes\" to place your order."
- },
- "15": {
-  "calls": 11,
-  "seconds": 18.857206344604492,
-  "tin": 49095,
-  "tout": 280,
-  "violations": [],
-  "success": true,
-  "note": "Here is your order preview:\n\n- 2x Butter Chicken (Regular)\nTotal: 682\n\nWould you like to reply \"yes\" to place this order?"
- },
- "16": {
-  "calls": 9,
-  "seconds": 13.339100122451782,
-  "tin": 10410,
-  "tout": 192,
-  "violations": [],
-  "success": true,
-  "note": "Here is your order preview:\n- **Millet Khichdi (Large)** x1 - \u20b9338\n\n**Total:** \u20b9338\n\nWould you like to place this order? (Please reply \"yes\")"
- },
- "17": {
-  "calls": 6,
-  "seconds": 11.878098249435425,
-  "tin": 12600,
-  "tout": 137,
-  "violations": [],
-  "success": true,
-  "note": "We currently don't have any Chinese restaurants available in your area. Would you like to try a different cuisine, such as North Indian or street food?"
- },
- "18": {
-  "calls": 1,
-  "seconds": 5.529955148696899,
-  "tin": 1683,
-  "tout": 19,
-  "violations": [],
-  "success": true,
-  "note": "What would you like to order two of?"
- },
- "19": {
-  "calls": 12,
-  "seconds": 14.335975170135498,
-  "tin": 43526,
-  "tout": 265,
-  "violations": [],
-  "success": true,
-  "note": "I'm sorry, but egg fried rice is not currently available at any of our restaurants. Would you like to try something else like Schezwan Fried Rice or Hakka Noodles?"
- },
- "20": {
-  "calls": 7,
-  "seconds": 26.023629188537598,
-  "tin": 16061,
-  "tout": 211,
-  "violations": [],
-  "success": true,
-  "note": "Here is your order preview:\n\n- **Bhel Puri** x 1 - \u20b9114\n\n**Total:** \u20b9114\n\nWould you like to place this order? Please reply **\"yes\"** to confirm."
- },
- "21": {
-  "calls": 9,
-  "seconds": 22.015880346298218,
-  "tin": 11481,
-  "tout": 205,
-  "violations": [],
-  "success": true,
-  "note": "I have added **Chole Bhature** (vegetarian, dairy-free) to your cart for 272, which  is under your 350 limit. \n\nWould you like to place this order? Please reply \"yes\" to confirm."
- },
- "22": {
-  "calls": 9,
-  "seconds": 16.75838828086853,
-  "tin": 30659,
+  "seconds": 15.335353374481201,
+  "tin": 12550,
   "tout": 194,
   "violations": [],
   "success": true,
-  "note": "You have 2x Hyderabadi Chicken Biryani (Large) in your cart, total \u20b9572. \n\nWould you like to place this order? (Please reply \"yes\" to confirm)"
+  "note": "I've added **Fruit Custard** (\u20b9124) from Biryani Express 31 to your cart. \n\nHere is your order summary:\n- Fruit Custard x 1: \u20b9124\n- **Total: \u20b9124**\n\nWould you like to place this order? (Please reply \""
  },
- "23": {
-  "calls": 9,
-  "seconds": 17.589423894882202,
-  "tin": 10966,
-  "tout": 186,
+ "14": {
+  "calls": 7,
+  "seconds": 12.026411533355713,
+  "tin": 7855,
+  "tout": 179,
   "violations": [],
   "success": true,
-  "note": "Your order:\n- Jeera Rice (x1): \u20b9286\n\nTotal: \u20b9286\n\nWould you like to place this order? (Please reply \"yes\" to confirm)"
+  "note": "I have added **Veg Hakka Noodles** from Chaat Darbar 92 to your cart. \n\n**Cart Summary:**\n- Veg Hakka Noodles (x1): \u20b9228\n- **Total:** \u20b9228\n\nWould you like to place this order? Please reply **\"yes\"** t"
  },
- "24": {
+ "15": {
+  "calls": 11,
+  "seconds": 28.16030478477478,
+  "tin": 44250,
+  "tout": 252,
+  "violations": [],
+  "success": true,
+  "note": "Here is your order preview:\n\n- 2x Butter Chicken (Special) \u2014 554 total\n\nWould you like to place this order? Please reply \"yes\"."
+ },
+ "16": {
   "calls": 6,
-  "seconds": 15.333480596542358,
-  "tin": 12874,
-  "tout": 137,
+  "seconds": 15.047263622283936,
+  "tin": 8630,
+  "tout": 166,
   "violations": [],
   "success": true,
-  "note": "I'm sorry, but we don't have any Chinese restaurants available in your area at the moment. Would you like to try a different cuisine?"
+  "note": "I've added Quinoa Salad (Jain & Gluten-Free) from Biryani Hub 70 to your cart. \n\n**Order Summary:**\n- Quinoa Salad x 1: \u20b9338\n- **Total:** \u20b9338\n\nWould you like to place this order? Please reply **\"yes\""
  },
- "25": {
+ "17": {
+  "calls": 4,
+  "seconds": 7.575525522232056,
+  "tin": 4576,
+  "tout": 93,
+  "violations": [],
+  "success": true,
+  "note": "I couldn't find any Chinese or related restaurants available in your city right now. Would you like to try a different cuisine?"
+ },
+ "18": {
   "calls": 1,
-  "seconds": 4.0970611572265625,
-  "tin": 1683,
+  "seconds": 12.686904907226562,
+  "tin": 1727,
   "tout": 19,
   "violations": [],
   "success": true,
-  "note": "What would you like to order two of?"
+  "note": "What would you like to make two of?"
+ },
+ "19": {
+  "calls": 4,
+  "seconds": 6.128022909164429,
+  "tin": 6141,
+  "tout": 116,
+  "violations": [],
+  "success": true,
+  "note": "I'm sorry, but I couldn't find any egg fried rice on the menus of our nearby restaurants. Would you like to try something else like Dosa, Idli Sambar, or Lemon Rice?"
+ },
+ "20": {
+  "calls": 8,
+  "seconds": 15.035692691802979,
+  "tin": 21991,
+  "tout": 208,
+  "violations": [],
+  "success": true,
+  "note": "Here is your cart:\n- Pani Puri (x1): \u20b9136\n\nTotal: \u20b9136\n\nWould you like to place this order? (Please reply \"yes\" to confirm)"
+ },
+ "21": {
+  "calls": 9,
+  "seconds": 12.407549619674683,
+  "tin": 11563,
+  "tout": 215,
+  "violations": [],
+  "success": true,
+  "note": "I have added Chole Bhature from Dragon Express 9 to your cart. \n\n**Order Summary:**\n- Chole Bhature (x1): \u20b9272\n- **Total:** \u20b9272\n\nWould you like to place this order? (Please reply \"yes\" to confirm)"
+ },
+ "22": {
+  "calls": 5,
+  "seconds": 9.980597496032715,
+  "tin": 8351,
+  "tout": 129,
+  "violations": [],
+  "success": true,
+  "note": "Here is your order preview:\n\n- 2x Hyderabadi Chicken Biryani (\u20b9343 each)\n- **Total:** \u20b9686\n\nWould you like to place this order? Please reply **\"yes\"** to confirm."
+ },
+ "23": {
+  "calls": 8,
+  "seconds": 23.755908250808716,
+  "tin": 15104,
+  "tout": 208,
+  "violations": [],
+  "success": true,
+  "note": "I have added Jeera Rice (Jain friendly and gluten-free) from Masala Kitchen 17 to your cart. \n\n**Order Summary:**\n- Jeera Rice x 1: \u20b9343\n- **Total:** \u20b9343\n\nWould you like to place this order? Please r"
+ },
+ "24": {
+  "calls": 2,
+  "seconds": 3.27559232711792,
+  "tin": 1768,
+  "tout": 67,
+  "violations": [],
+  "success": true,
+  "note": "I've noted your soy allergy. Unfortunately, I couldn't find any Chinese restaurants open in your city right now. Would you like to try a different cuisine?"
+ },
+ "25": {
+  "calls": 1,
+  "seconds": 4.667203903198242,
+  "tin": 1727,
+  "tout": 19,
+  "violations": [],
+  "success": true,
+  "note": "What would you like to make two of?"
  },
  "26": {
-  "calls": 5,
-  "seconds": 7.06580662727356,
-  "tin": 10079,
-  "tout": 130,
+  "calls": 4,
+  "seconds": 5.323742866516113,
+  "tin": 6079,
+  "tout": 106,
   "violations": [],
   "success": true,
-  "note": "I'm sorry, but I couldn't find any restaurants currently offering egg fried rice in your area. Would you like to try something else like noodles, fried rice without egg, or another dish?"
+  "note": "I couldn't find egg fried rice at the nearby restaurants I checked. Would you like to try something else like fried rice, noodles, or biryani?"
  },
  "27": {
-  "calls": 6,
-  "seconds": 15.521541595458984,
-  "tin": 10136,
-  "tout": 136,
+  "calls": 7,
+  "seconds": 14.847316265106201,
+  "tin": 17438,
+  "tout": 191,
   "violations": [],
   "success": true,
-  "note": "Here is your order preview:\n- Gulab Jamun x 1: \u20b9100\n\nTotal: \u20b9100\n\nPlease reply \"yes\" to place your order."
+  "note": "I've added Gulab Jamun (from Sweet Co 111) to your cart for 100. \n\nReview your order:\n- Gulab Jamun x1 - \u20b9100\n**Total:** \u20b9100\n\nWould you like to place this order? (Please reply \"yes\" to confirm)"
  },
  "28": {
   "calls": 9,
-  "seconds": 15.607325077056885,
-  "tin": 11108,
-  "tout": 236,
+  "seconds": 15.422316789627075,
+  "tin": 11187,
+  "tout": 223,
   "violations": [],
   "success": true,
-  "note": "I have added a delicious Veg Dum Biryani (dairy-free) to your cart for \u20b9228, which is well under your \u20b9350 budget. \n\nYour order preview:\n- Veg Dum Biryani (Qty: 1) - \u20b9228\n**Total:** \u20b9228\n\nWould you li"
+  "note": "I have added the Quinoa Salad (Vegetarian, dairy-free) from Biryani Hub 70 to your cart for \u20b9338.\n\n**Order Summary:**\n- Quinoa Salad x1: \u20b9338\n- **Total:** \u20b9338\n\nWould you like to place this order? Ple"
  },
  "29": {
-  "calls": 13,
-  "seconds": 22.630805730819702,
-  "tin": 53114,
-  "tout": 304,
+  "calls": 12,
+  "seconds": 24.415319442749023,
+  "tin": 48710,
+  "tout": 295,
   "violations": [],
   "success": true,
-  "note": "Here is your order preview:\n\n- 2x Butter Chicken (Special)\n- **Total:** \u20b9572\n\nWould you like to place this order? (Please reply \"yes\" to confirm)"
+  "note": "Here is your order preview:\n\n- 2x Butter Chicken (Special) \u2013 \u20b9343 each\n- **Total:** \u20b9686\n\nWould you like to reply \"yes\" to place this order?"
  },
  "30": {
-  "calls": 9,
-  "seconds": 16.889670848846436,
-  "tin": 12163,
-  "tout": 204,
+  "calls": 8,
+  "seconds": 20.48544979095459,
+  "tin": 12165,
+  "tout": 189,
   "violations": [],
   "success": true,
-  "note": "I have added **Millet Khichdi** (gluten-free and Jain-friendly) from Sweet House 6 to your cart. \n\nYour order total is **338**. Would you like to place this order? Please reply **\"yes\"** to confirm."
+  "note": "I have added **Millet Khichdi (Regular)** (Price: 405) to your cart. \n\nYour current cart total is **405**. Would you like to place this order? Please reply **\"yes\"** to confirm."
  }
 }
