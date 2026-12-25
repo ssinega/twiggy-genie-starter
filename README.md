@@ -41,11 +41,13 @@ Run with `python eval.py` against https://twiggy-genie-starter.onrender.com, 30 
 
 | Metric | Value |
 |---|---|
-| Task success | 27/30 (90%) |
+| Task success | 30/30 (100%) |
 | Constraint violations | 0 |
-| Average tool calls | 6.9 |
-| Average latency per intent | 15.9 s |
-| Cost at paid list price | $0.1646 total, $0.00549 per intent |
+| Average tool calls | 7.4 |
+| Average latency per intent | 15.6 s |
+| Cost at paid list price | $0.1658 total, $0.00553 per intent |
 
-Failed intents: 9, 15, 29. Failed attempts from rate limits or server errors were retried and are not counted.
-Known issue: an intermittent "TaskGroup" error in chat, seen twice on intent 30 before it passed.
+First run: 27/30. Intents 9, 15 and 29 ended with a follow-up question to a clear request. After raising the step limit, keeping history at the limit and limiting menu checks, a rerun passed 30/30.
+Some chat requests failed with an intermittent "TaskGroup" server error and passed on retry. The eval checks are basic, and hidden tests may find cases they miss.
+
+Failed intents: none. Failed attempts from rate limits or server errors were retried and are not counted.
