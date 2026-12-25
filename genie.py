@@ -5,13 +5,12 @@ from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
 from starlette.responses import JSONResponse, HTMLResponse
 import store
-from guardrails import norm
+from guardrails import norm, extract_restrictions, DIET_RANK as RANK
 
 MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 MCP_URL = f"http://127.0.0.1:{os.getenv('PORT', 8000)}/mcp"
 SESSIONS = {}  # user id -> chat state (lost on restart)
 YES = re.compile(r"\s*(yes|yes please|confirm|confirmed|ok|okay|go ahead|place it|place the order|haan)[\s.!]*", re.I)
-RANK = {"nonveg": 0, "eggetarian": 1, "veg": 2, "jain": 3}
 
 SYSTEM = """You are Genie, a food ordering assistant. Use the tools; never invent ids, dishes or prices.
 - If the request is vague (e.g. "something nice", "make it two" with an empty cart), ask ONE short question and call no tools.
@@ -30,8 +29,11 @@ LOCAL = {"name": "add_restriction", "description": "Record an allergy or stricte
 def restrict(token, args):
     """Can only tighten the profile, never loosen it."""
     user, change = store.user_for(token), {}
-    if a := args.get("allergen"):
-        change["allergens"] = sorted(set(user["allergens"]) | {norm(a)})
+    allergens = args.get("allergens") or ([args["allergen"]] if args.get("allergen") else [])
+    if allergens:
+        merged = sorted(set(user["allergens"]) | {norm(a) for a in allergens})
+        if merged != sorted(set(user["allergens"])):
+            change["allergens"] = merged
     if RANK.get(args.get("diet"), 0) > RANK[user["diet"]]:
         change["diet"] = args["diet"]
     if change:
@@ -71,6 +73,10 @@ async def turn(token, message, usage):
     user = store.user_for(token)
     st = SESSIONS.setdefault(user["id"], {"history": [], "pending": None})
     trace = []
+    if auto := extract_restrictions(message):
+        out = restrict(token, auto)
+        if out["saved"]:
+            trace.append({"tool": "add_restriction", "args": auto, "result": json.dumps(out)})
     # Ordering is decided by code, not by the model
     pending = st["pending"]
     if pending and YES.fullmatch(message) and pending["high"] and not pending["acked"]:
