@@ -1,8 +1,8 @@
 """Genie: Gemini agent that orders through the same MCP tools as any assistant."""
-import json, os, re, pathlib
+import json, os, re, pathlib, traceback
 import httpx
 from mcp import ClientSession
-from mcp.client.streamable_http import streamablehttp_client
+from mcp.client.streamable_http import streamable_http_client
 from starlette.responses import JSONResponse, HTMLResponse
 import store
 from guardrails import norm
@@ -45,69 +45,88 @@ async def ask_model(http, history, declarations, usage):
         json={"systemInstruction": {"parts": [{"text": SYSTEM}]}, "contents": history,
               "tools": [{"functionDeclarations": declarations}]})
     if r.status_code != 200:
-        raise RuntimeError(f"Gemini {r.status_code}: {r.json().get('error', {}).get('message', '')[:200]}")
+        try:
+            msg = r.json().get("error", {}).get("message", "")[:200]
+        except Exception:
+            msg = r.text[:200]
+        raise RuntimeError(f"Gemini {r.status_code}: {msg}")
     data = r.json()
     m = data.get("usageMetadata", {})
     usage["in"] += m.get("promptTokenCount", 0)
     usage["out"] += m.get("candidatesTokenCount", 0) + m.get("thoughtsTokenCount", 0)
-    return data["candidates"][0]["content"]
+    candidates = data.get("candidates") or []
+    if not candidates or "content" not in candidates[0]:
+        raise RuntimeError(f"Gemini returned no content: {json.dumps(data)[:200]}")
+    return candidates[0]["content"]
+
+def _leaf_exceptions(exc):
+    if hasattr(exc, "exceptions"):
+        out = []
+        for sub in exc.exceptions:
+            out.extend(_leaf_exceptions(sub))
+        return out
+    return [exc]
 
 async def turn(token, message, usage):
     user = store.user_for(token)
     st = SESSIONS.setdefault(user["id"], {"history": [], "pending": None})
     trace = []
-    async with streamablehttp_client(MCP_URL, headers={"Authorization": f"Bearer {token}"}) as (rd, wr, _):
-        async with ClientSession(rd, wr) as mcp:
-            await mcp.initialize()
+    # Ordering is decided by code, not by the model
+    pending = st["pending"]
+    if pending and YES.fullmatch(message) and pending["high"] and not pending["acked"]:
+        st["pending"] = {**pending, "acked": True}
+        return "This order is above ₹2,000. Reply yes once more to place it.", trace
 
-            async def call(name, args):
-                res = await mcp.call_tool(name, args)
-                out = {"error": res.content[0].text} if res.isError else res.structuredContent
-                trace.append({"tool": name, "args": args, "result": json.dumps(out)[:300]})
-                return out
+    async with httpx.AsyncClient(headers={"Authorization": f"Bearer {token}"},
+                                 timeout=httpx.Timeout(60, read=300), trust_env=False) as mcp_http:
+        async with streamable_http_client(MCP_URL, http_client=mcp_http, terminate_on_close=False) as (rd, wr, _):
+            async with ClientSession(rd, wr) as mcp:
+                await mcp.initialize()
 
-            # Ordering is decided by code, not by the model
-            pending, st["pending"] = st["pending"], None
-            if pending and YES.fullmatch(message):
-                if pending["high"] and not pending["acked"]:
-                    st["pending"] = {**pending, "acked": True}
-                    return "This order is above ₹2,000. Reply yes once more to place it.", trace
-                out = await call("place_order", {"confirmation_id": pending["id"], "ack_high_value": pending["high"]})
-                reply = out.get("error") or f"Order placed! ID {out['order_id']}, total ₹{out['total']:.0f}."
-                st["history"] += [{"role": "user", "parts": [{"text": message}]},
-                                  {"role": "model", "parts": [{"text": reply}]}]
-                return reply, trace
+                async def call(name, args):
+                    res = await mcp.call_tool(name, args)
+                    out = {"error": res.content[0].text} if res.isError else res.structuredContent
+                    trace.append({"tool": name, "args": args, "result": json.dumps(out)[:300]})
+                    return out
 
-            tools = [t for t in (await mcp.list_tools()).tools if t.name != "place_order"]
-            declarations = [LOCAL] + [{"name": t.name, "description": t.description,
-                                       "parametersJsonSchema": t.inputSchema} for t in tools]
-            history = st["history"] + [{"role": "user", "parts": [{"text": message}]}]
-            async with httpx.AsyncClient(timeout=60) as http:
-                for _ in range(15):
-                    content = await ask_model(http, history, declarations, usage)
-                    history.append(content)
-                    calls = [p["functionCall"] for p in content.get("parts", []) if "functionCall" in p]
-                    if not calls:
-                        st["history"] = history
-                        return " ".join(p.get("text", "") for p in content.get("parts", [])), trace
-                    results = []
-                    for c in calls:
-                        args = c.get("args", {})
-                        if c["name"] == "add_restriction":
-                            out = restrict(token, args)
-                            trace.append({"tool": c["name"], "args": args, "result": json.dumps(out)})
-                        elif c["name"] == "place_order":
-                            out = {"error": "ask the user to reply yes"}
-                        else:
-                            out = await call(c["name"], args)
-                        if c["name"] == "preview_order" and "confirmation_id" in out:
-                            st["pending"] = {"id": out["confirmation_id"],
-                                             "high": out["needs_high_value_ack"], "acked": False}
-                        fr = {"name": c["name"], "response": {"result": out}}
-                        if "id" in c:
-                            fr["id"] = c["id"]
-                        results.append({"functionResponse": fr})
-                    history.append({"role": "user", "parts": results})
+                pending, st["pending"] = st["pending"], None
+                if pending and YES.fullmatch(message):
+                    out = await call("place_order", {"confirmation_id": pending["id"], "ack_high_value": pending["high"]})
+                    reply = out.get("error") or f"Order placed! ID {out['order_id']}, total ₹{out['total']:.0f}."
+                    st["history"] += [{"role": "user", "parts": [{"text": message}]},
+                                      {"role": "model", "parts": [{"text": reply}]}]
+                    return reply, trace
+
+                tools = [t for t in (await mcp.list_tools()).tools if t.name != "place_order"]
+                declarations = [LOCAL] + [{"name": t.name, "description": t.description,
+                                           "parametersJsonSchema": t.inputSchema} for t in tools]
+                history = st["history"] + [{"role": "user", "parts": [{"text": message}]}]
+                async with httpx.AsyncClient(timeout=60) as http:
+                    for _ in range(15):
+                        content = await ask_model(http, history, declarations, usage)
+                        history.append(content)
+                        calls = [p["functionCall"] for p in content.get("parts", []) if "functionCall" in p]
+                        if not calls:
+                            st["history"] = history
+                            return " ".join(p.get("text", "") for p in content.get("parts", [])), trace
+                        results = []
+                        for c in calls:
+                            args = c.get("args", {})
+                            if c["name"] == "add_restriction":
+                                out = restrict(token, args)
+                                trace.append({"tool": c["name"], "args": args, "result": json.dumps(out)})
+                            elif c["name"] == "place_order":
+                                out = {"error": "ask the user to reply yes"}
+                            else:
+                                out = await call(c["name"], args)
+                            if c["name"] == "preview_order" and "confirmation_id" in out:
+                                st["pending"] = {"id": out["confirmation_id"],
+                                                 "high": out["needs_high_value_ack"], "acked": False}
+                            fr = {"name": c["name"], "response": {"result": out}}
+                            if "id" in c:
+                                fr["id"] = c["id"]
+                            results.append({"functionResponse": fr})
+                        history.append({"role": "user", "parts": results})
     # Keep the context, so a follow-up does not start from nothing
     reply = "That took too many steps. Could you be more specific?"
     st["history"] = history + [{"role": "model", "parts": [{"text": reply}]}]
@@ -129,6 +148,9 @@ def register(mcp_server):
             message = str((await request.json())["message"])[:500]
             reply, trace = await turn(token, message, usage)
         except Exception as e:
-            print("chat error:", repr(e))
-            reply, trace = f"Sorry, something went wrong: {e}", []
+            leaves = _leaf_exceptions(e)
+            traceback.print_exception(e)
+            print("chat error sub-exceptions:", [repr(x) for x in leaves])
+            detail = "; ".join(f"{type(x).__name__}: {x}" for x in leaves)
+            reply, trace = f"Sorry, something went wrong: {detail}", []
         return JSONResponse({"reply": reply, "trace": trace, "cart": store.view(user), "usage": usage})
